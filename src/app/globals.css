@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-bottom: 7.5rem;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-inter), "Inter", sans-serif;
+    overflow-x: clip;
+  }
+}
+
+.subtle-grain {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.03) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.dark .subtle-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes breatheRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+.breathe-ring {
+  animation: breatheRing 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathe-ring {
+    animation: none;
+  }
+}
+
+/* Hide Vaul's rubber-band ::after skirt and ensure native touch-action when floating above dock */
+[data-intent-above-dock="true"] {
+  touch-action: auto !important;
+  will-change: auto !important;
+}
+
+[data-intent-above-dock="true"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Lighter hatched coral fill for explicitly skipped Shorts segments */
+.shorts-segment-skipped {
+  background-color: rgba(255, 107, 94, 0.35);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 107, 94, 0.72) 0px,
+    rgba(255, 107, 94, 0.72) 3px,
+    rgba(255, 255, 255, 0.25) 3px,
+    rgba(255, 255, 255, 0.25) 6px
+  );
+}
+
+.dark .shorts-segment-skipped {
+  background-color: rgba(255, 107, 94, 0.28);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 107, 94, 0.65) 0px,
+    rgba(255, 107, 94, 0.65) 3px,
+    rgba(27, 22, 32, 0.35) 3px,
+    rgba(27, 22, 32, 0.35) 6px
+  );
+}
